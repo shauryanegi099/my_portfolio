@@ -47,7 +47,7 @@ All copy and facts live in `src/content/`. Components never hard-code copy.
 | `site.ts` | name (the hero masthead), status line, **social links**, canonical URL |
 | `landing.ts` | hero tagline, intro, terminal lines, gateway copy (the terminal's commands read from all of these files) |
 | `skills.ts` | skills inventory (`confirmed: false` hides an item) + graph edges |
-| `projects.ts` | Lazybull Quant Master, Starscale |
+| `projects.ts` | Lazybull Quant Master, Starscale, smaller builds (`SIDE_PROJECTS`) |
 | `achievements.ts` | the record |
 | `story.ts` | every line of the /about story |
 | `equations.ts` | TeX source for all typeset maths |
@@ -57,13 +57,10 @@ All copy and facts live in `src/content/`. Components never hard-code copy.
 Anything not provided yet renders with a visible violet `‹placeholder›`
 marker. Search for `placeholder: true` and `PLACEHOLDER`:
 
-- `site.ts`: GitHub URL, LinkedIn URL, email, canonical site URL
-  (`site.url` also feeds the canonical links, `robots.txt`, `sitemap.xml`,
-  the share-image URLs and the JSON-LD; real profile links join the JSON-LD
-  `sameAs` automatically once their `placeholder` flag is `false`)
-- `projects.ts`: Lazybull public link, Starscale link, **your role at Starscale**
-- `story.ts`: Starscale specifics (role, timeline, a project you're proud of)
-- `skills.ts`: C++ is hidden until you set `confirmed: true`
+- `site.ts`: canonical site URL (`site.url` also feeds the canonical
+  links, `robots.txt`, `sitemap.xml`, the share-image URLs and the JSON-LD)
+- `projects.ts`: Starscale has no public link (the Link row is hidden;
+  add one to `links` to show it)
 
 ### Share images
 

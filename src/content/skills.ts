@@ -43,8 +43,8 @@ const ALL_SKILLS: Skill[] = [
   { id: "python", label: "Python", category: "languages", confirmed: true },
   { id: "javascript", label: "JavaScript", short: "JS", category: "languages", confirmed: true },
   { id: "typescript", label: "TypeScript", short: "TS", category: "languages", confirmed: true },
-  // Hidden until the owner confirms it:
-  { id: "cpp", label: "C++", category: "languages", confirmed: false },
+  // Confirmed by the owner's C++20 limit-order-book repository
+  { id: "cpp", label: "C++", category: "languages", confirmed: true },
 
   // Web development
   { id: "react", label: "React", category: "web", confirmed: true },
@@ -84,6 +84,8 @@ const RAW_EDGES: [string, string][] = [
   ["dsa", "python"],
   ["oop", "typescript"],
   ["oop", "python"],
+  ["dsa", "cpp"],
+  ["oop", "cpp"],
   // computer science internal
   ["graphs", "dsa"],
   ["dp", "dsa"],
@@ -100,6 +102,7 @@ const RAW_EDGES: [string, string][] = [
   // languages <-> intelligence
   ["ml", "python"],
   ["quant", "python"],
+  ["quant", "cpp"], // matching engines, low-latency systems
 ];
 
 const visible = new Set(SKILLS.map((s) => s.id));

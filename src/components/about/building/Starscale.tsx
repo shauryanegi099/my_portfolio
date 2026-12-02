@@ -20,11 +20,10 @@
  * Interaction: hover (or tap) a block on the sheet to inspect its spec in the
  * figure readout.
  */
-import { useRef, type CSSProperties } from "react";
+import { Fragment, useRef, type CSSProperties } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { env, useFinePointer } from "@/lib/hooks";
 import { building } from "@/content/story";
-import Placeholder from "@/components/ui/Placeholder";
 import Scramble from "@/components/ui/Scramble";
 import SplitReveal from "@/components/ui/SplitReveal";
 import Blueprint from "./Blueprint";
@@ -223,11 +222,18 @@ export default function Starscale() {
                 <Scrim>{copy.body[1]}</Scrim>
               </p>
             </div>
-            <p className="-ml-[0.3em] mt-9 max-w-[46ch] text-sm leading-[1.9] text-balance-safe">
-              <Scrim tone="firm">
-                <Placeholder className="inline!">{copy.placeholder}</Placeholder>
-              </Scrim>
-            </p>
+            <dl className="-ml-[0.3em] mt-9 grid max-w-[46ch] grid-cols-[auto_1fr] items-baseline gap-x-5 gap-y-2.5">
+              {copy.facts.map((f) => (
+                <Fragment key={f.label}>
+                  <dt className="mono-label text-mute">
+                    <Scrim tone="firm">{f.label}</Scrim>
+                  </dt>
+                  <dd className="mono-text text-paper">
+                    <Scrim tone="firm">{f.value}</Scrim>
+                  </dd>
+                </Fragment>
+              ))}
+            </dl>
           </div>
 
           {/* ------------------------------------------------ figure */}

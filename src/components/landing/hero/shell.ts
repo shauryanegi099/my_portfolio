@@ -9,7 +9,7 @@
 import { hero } from "@/content/landing";
 import { site, socialLinks } from "@/content/site";
 import { SKILLS, SKILL_CATEGORIES, SKILL_CATEGORY_ORDER } from "@/content/skills";
-import { PROJECTS } from "@/content/projects";
+import { PROJECTS, SIDE_PROJECTS } from "@/content/projects";
 import { ACHIEVEMENTS } from "@/content/achievements";
 
 export type Tone = "cmd" | "out" | "dim" | "ok" | "err";
@@ -107,7 +107,10 @@ export function run(raw: string): Result {
 
     case "projects":
       return {
-        lines: PROJECTS.flatMap((p) => [out(`${p.name} · ${p.era.toLowerCase()}`), dim(`  ${p.oneLiner}`)]),
+        lines: [
+          ...PROJECTS.flatMap((p) => [out(`${p.name} · ${p.era.toLowerCase()}`), dim(`  ${p.oneLiner}`)]),
+          ...SIDE_PROJECTS.flatMap((p) => [out(`${p.name} · ${p.status.toLowerCase()}`), dim(`  ${p.kind}`)]),
+        ],
       };
 
     case "record":

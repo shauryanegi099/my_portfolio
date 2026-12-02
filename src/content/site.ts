@@ -33,26 +33,23 @@ export const site = {
   urlIsPlaceholder: true,
 
   links: {
-    // PLACEHOLDER: replace with your GitHub profile
     github: {
       label: "GitHub",
-      href: "https://github.com/your-username",
-      display: "github.com/your-username",
-      placeholder: true,
+      href: "https://github.com/shauryanegi099",
+      display: "github.com/shauryanegi099",
+      placeholder: false,
     },
-    // PLACEHOLDER: replace with your LinkedIn profile
     linkedin: {
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/your-profile",
-      display: "linkedin.com/in/your-profile",
-      placeholder: true,
+      href: "https://www.linkedin.com/in/shaurya-negi-69b29137a/",
+      display: "linkedin.com/in/shaurya-negi",
+      placeholder: false,
     },
-    // PLACEHOLDER: replace with your email
     email: {
       label: "Email",
-      href: "mailto:you@example.com",
-      display: "you@example.com",
-      placeholder: true,
+      href: "mailto:shauryanegi099@gmail.com",
+      display: "shauryanegi099@gmail.com",
+      placeholder: false,
     },
   } satisfies Record<string, SiteLink>,
 } as const;

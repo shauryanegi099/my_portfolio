@@ -43,8 +43,7 @@ export const PROJECTS: Project[] = [
     areas: ["Quantitative trading", "Backtesting", "Simulation", "AI-driven systems", "Learning"],
     role: { value: "Building it", placeholder: false },
     links: [
-      // PLACEHOLDER: add the live URL / repo when public
-      { label: "Visit", href: null, placeholder: true },
+      { label: "lazybull.us", href: "https://www.lazybull.us", placeholder: false },
     ],
     figure: {
       title: "Fig. 3",
@@ -56,7 +55,7 @@ export const PROJECTS: Project[] = [
     id: "starscale",
     name: "Starscale",
     era: "Before",
-    status: "Agency",
+    status: "Agency, 2025–26",
     live: false,
     kind: "Web development agency",
     oneLiner: "A web development agency, and a chapter in learning to build for the real world.",
@@ -65,16 +64,40 @@ export const PROJECTS: Project[] = [
       "It's where I learned the other half of engineering: turning an idea into a product someone actually uses.",
     ],
     areas: ["Web development", "Client work", "Digital products"],
-    // PLACEHOLDER: your exact role at Starscale
-    role: { value: "Your role at Starscale", placeholder: true },
-    links: [
-      // PLACEHOLDER: agency site / case studies
-      { label: "Visit", href: null, placeholder: true },
-    ],
+    role: { value: "Head developer", placeholder: false },
+    // no public link: the Link row is left out
+    links: [],
     figure: {
       title: "Fig. 4",
       caption: "A layout reflowing across breakpoints: the everyday geometry of agency work.",
     },
+  },
+];
+
+/**
+ * Smaller builds, listed after the two main projects. Facts come from the
+ * repository's own README; no benchmark numbers are claimed (it has none yet).
+ */
+export type SideProject = {
+  id: string;
+  name: string;
+  status: string;
+  kind: string;
+  oneLiner: string;
+  areas: string[];
+  links: ProjectLink[];
+};
+
+export const SIDE_PROJECTS: SideProject[] = [
+  {
+    id: "limit-order-book",
+    name: "limit-order-book",
+    status: "In progress",
+    kind: "Matching engine in C++20",
+    oneLiner:
+      "A limit order book and matching engine: one instrument, price-time priority, limit, market, IOC, cancel and modify orders. It starts from the simplest correct book, measures it, then replaces the slow parts one step at a time.",
+    areas: ["C++20", "Market microstructure", "Unit and randomized tests", "Benchmarking"],
+    links: [{ label: "Code", href: "https://github.com/shauryanegi099/limit-order-book", placeholder: false }],
   },
 ];
 

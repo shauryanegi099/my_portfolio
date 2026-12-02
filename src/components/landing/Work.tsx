@@ -27,7 +27,7 @@
  */
 import { useRef, type ReactNode } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { PROJECTS, workCopy, type Project } from "@/content/projects";
+import { PROJECTS, SIDE_PROJECTS, workCopy, type Project, type ProjectLink, type SideProject } from "@/content/projects";
 import SectionHeader from "@/components/ui/SectionHeader";
 import SplitReveal from "@/components/ui/SplitReveal";
 import Scramble from "@/components/ui/Scramble";
@@ -110,6 +110,11 @@ export default function Work() {
             className="order-2 col-span-12 mt-14 md:mt-16 lg:order-1 lg:col-span-6 lg:mt-0"
           />
         </article>
+
+        {/* 02.3+ — smaller builds: one quiet row each, no figure */}
+        {SIDE_PROJECTS.map((p, i) => (
+          <SideEntry key={p.id} project={p} index={`02.${PROJECTS.length + i + 1}`} />
+        ))}
       </div>
     </section>
   );
@@ -201,26 +206,71 @@ function Datasheet({ project, className = "" }: { project: Project; className?: 
       <Row label="Role">
         {project.role.placeholder ? <Placeholder>{project.role.value}</Placeholder> : project.role.value}
       </Row>
-      <Row label={project.links.length > 1 ? "Links" : "Link"}>
-        <span className="flex flex-wrap gap-x-4">
-          {project.links.map((l) =>
-            l.href ? (
-              <a
-                key={l.label}
-                href={l.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cursor="link"
-                className="underline decoration-line-strong underline-offset-4 transition-[color] hover:text-violet-hi"
-              >
-                {l.label} ↗
-              </a>
-            ) : (
-              <Placeholder key={l.label}>link pending</Placeholder>
-            ),
-          )}
-        </span>
-      </Row>
+      {project.links.length > 0 && <LinksRow links={project.links} />}
     </dl>
+  );
+}
+
+function LinksRow({ links }: { links: ProjectLink[] }) {
+  return (
+    <Row label={links.length > 1 ? "Links" : "Link"}>
+      <span className="flex flex-wrap gap-x-4">
+        {links.map((l) =>
+          l.href ? (
+            <a
+              key={l.label}
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="link"
+              className="underline decoration-line-strong underline-offset-4 transition-[color] hover:text-violet-hi"
+            >
+              {l.label} ↗
+            </a>
+          ) : (
+            <Placeholder key={l.label}>link pending</Placeholder>
+          ),
+        )}
+      </span>
+    </Row>
+  );
+}
+
+/** A smaller build: meta line, name and kind on the left, what it is + datasheet on the right. */
+function SideEntry({ project, index }: { project: SideProject; index: string }) {
+  const id = `work-${project.id}`;
+  return (
+    <article
+      data-project=""
+      aria-labelledby={id}
+      className="mt-28 grid grid-cols-12 gap-x-4 md:mt-36 md:gap-x-6 lg:mt-40"
+    >
+      <div className="col-span-12 flex items-center gap-4">
+        <Scramble className="mono-label text-paper">{index}</Scramble>
+        <p className="mono-label text-fog">
+          Also
+          <span aria-hidden="true" className="px-1.5 text-dim">
+            ·
+          </span>
+          {project.status}
+        </p>
+        <span aria-hidden="true" data-rule="" className="h-px flex-1 bg-line-strong" />
+      </div>
+      <div className="col-span-12 mt-9 md:mt-10 lg:col-span-5">
+        <Name id={id} className="font-mono! tracking-[-0.02em]">
+          {project.name}
+        </Name>
+        <p className="mono-label mt-4 text-mute">{project.kind}</p>
+      </div>
+      <div className="col-span-12 mt-7 lg:col-span-6 lg:col-start-7 lg:mt-10">
+        <p data-fade="" className="max-w-[40rem] text-lead text-fog">
+          {project.oneLiner}
+        </p>
+        <dl className="mt-10 max-w-[34rem]">
+          <Row label="Areas">{project.areas.join("  /  ")}</Row>
+          {project.links.length > 0 && <LinksRow links={project.links} />}
+        </dl>
+      </div>
+    </article>
   );
 }

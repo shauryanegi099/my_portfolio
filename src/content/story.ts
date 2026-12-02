@@ -163,8 +163,11 @@ export const building = {
       "It's where I learned the other half of engineering: turning an idea into a product someone actually uses.",
     ],
     pipeline: ["Brief", "Wireframe", "Design", "Build", "Ship"],
-    // PLACEHOLDER
-    placeholder: "Add your role, the timeline and one project you're proud of.",
+    facts: [
+      { label: "Role", value: "Head developer" },
+      { label: "When", value: "2025–26" },
+      { label: "Proudest build", value: "A hotel management system" },
+    ],
   },
   /**
    * The cut between the two projects: the agency's line (brief → ship) closes
