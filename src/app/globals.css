@@ -1,0 +1,338 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   DESIGN TOKENS
+   Restraint frames spectacle: near-black ground, off-white type, one electric
+   violet accent, and a restrained terminal green used ONLY for live status.
+   ========================================================================== */
+@theme {
+  /* ground */
+  --color-void: #050506;      /* deepest: overlays, the /about film */
+  --color-ink: #0a0a0c;       /* page ground */
+  --color-panel: #101013;     /* one tone step up */
+  --color-raise: #16161a;     /* two tone steps up (hover / active rows) */
+
+  /* type */
+  --color-paper: #ecebe6;     /* primary text, never pure white */
+  --color-fog: #b4b3ae;       /* secondary text */
+  /* text ramp on void: paper 17:1 · fog 9.7:1 · mute 6.4:1 · dim 4.9:1 (all WCAG AA) */
+  --color-mute: #908f96;      /* muted / captions */
+  --color-dim: #7c7b83;       /* tertiary / metadata at rest */
+
+  /* lines (use sparingly; prefer space and tone steps) */
+  --color-line: rgb(236 235 230 / 0.08);
+  --color-line-strong: rgb(236 235 230 / 0.16);
+
+  /* accent */
+  --color-violet: #8b7bff;    /* electric violet, the only chromatic accent */
+  --color-violet-hi: #b6abff; /* highlight / text on dark */
+  --color-violet-lo: #2a2452; /* violet tinted fills, selection, tracks */
+
+  /* signal: live status only (running, ok, online) */
+  --color-signal: #5fd394;
+
+  /* faces (variables are injected by next/font in app/layout.tsx) */
+  --font-sans: var(--font-host-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* fluid type scale: few sizes, far apart */
+  --text-hero: clamp(3.3rem, 9.4vw, 10.5rem);
+  --text-hero--line-height: 0.9;
+  --text-hero--letter-spacing: -0.045em;
+
+  --text-display: clamp(2.6rem, 6.6vw, 7rem);
+  --text-display--line-height: 0.94;
+  --text-display--letter-spacing: -0.04em;
+
+  --text-title: clamp(1.85rem, 3.4vw, 3.4rem);
+  --text-title--line-height: 1.02;
+  --text-title--letter-spacing: -0.03em;
+
+  --text-statement: clamp(1.3rem, 2.2vw, 2.05rem);
+  --text-statement--line-height: 1.22;
+  --text-statement--letter-spacing: -0.02em;
+
+  --text-lead: clamp(1.05rem, 1.2vw, 1.2rem);
+  --text-lead--line-height: 1.55;
+  --text-lead--letter-spacing: -0.005em;
+
+  --text-meta: 0.6875rem;
+  --text-meta--line-height: 1.45;
+  --text-meta--letter-spacing: 0.08em;
+
+  /* motion: fast attack, long luxurious settle. Nothing linear. */
+  --ease-glide: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-swift: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-snap: cubic-bezier(0.7, 0, 0.2, 1);
+
+  --breakpoint-xs: 26rem;
+  --breakpoint-3xl: 112rem;
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    overflow-x: clip;
+    min-height: 100svh;
+  }
+
+  ::selection {
+    background: var(--color-violet);
+    color: var(--color-void);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-violet);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  canvas {
+    display: block;
+  }
+
+  /* tabular numbers everywhere numbers align */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ==========================================================================
+   LENIS (inlined from lenis/dist/lenis.css)
+   ========================================================================== */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+.lenis.lenis-autoToggle {
+  transition-property: overflow;
+  transition-duration: 1ms;
+  transition-behavior: allow-discrete;
+}
+
+/* ==========================================================================
+   UTILITIES
+   ========================================================================== */
+
+/* System label voice: monospace, uppercase, tracked. Must carry real information. */
+@utility mono-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  line-height: 1.45;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+/* Inline technical text (values, paths, code-ish) without uppercase */
+@utility mono-text {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+/* Standard horizontal page gutter (16px phones -> 48px desktop) */
+@utility gutter {
+  padding-inline: clamp(1rem, 3.4vw, 3rem);
+}
+
+/* Max content width wrapper */
+@utility frame {
+  width: 100%;
+  max-width: 112rem;
+  margin-inline: auto;
+}
+
+/* Mask wrapper for line reveals (SplitText "mask" does this automatically) */
+@utility clip-reveal {
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+}
+
+/* Balanced headings */
+@utility text-balance-safe {
+  text-wrap: balance;
+}
+
+/* ==========================================================================
+   GLOBAL ATMOSPHERE
+   ========================================================================== */
+
+/* Film grain. Static SVG noise, translated with steps() (compositor only). */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: -100%;
+  z-index: 70;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain-shift 0.9s steps(5) infinite;
+  will-change: transform;
+}
+
+@keyframes grain-shift {
+  0% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-4%, 3%, 0); }
+  40% { transform: translate3d(3%, -5%, 0); }
+  60% { transform: translate3d(-6%, -2%, 0); }
+  80% { transform: translate3d(5%, 4%, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+/* Blinking terminal caret */
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: caret-blink 1.06s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Live status dot (signal green). Pulse is slow and small, never "bouncy". */
+.status-dot {
+  position: relative;
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-signal);
+  flex: none;
+}
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  border: 1px solid var(--color-signal);
+  opacity: 0;
+  animation: status-ping 2.4s var(--ease-glide) infinite;
+}
+
+@keyframes status-ping {
+  0% { transform: scale(0.6); opacity: 0.6; }
+  70%, 100% { transform: scale(2.1); opacity: 0; }
+}
+
+/* Custom cursor: hide native cursor only after the JS cursor has mounted */
+html.has-custom-cursor,
+html.has-custom-cursor a,
+html.has-custom-cursor button,
+html.has-custom-cursor [role="button"],
+html.has-custom-cursor label {
+  cursor: none;
+}
+html.has-custom-cursor input,
+html.has-custom-cursor textarea,
+html.has-custom-cursor [contenteditable="true"] {
+  cursor: text;
+}
+
+/* KaTeX: inherit our colours, slightly larger optical size */
+.katex {
+  font-size: 1.08em;
+  color: inherit;
+}
+.katex-display {
+  margin: 0;
+}
+
+/* Reveal FOUC guard: hide split-text targets until GSAP has split them.
+   Only when JS runs and motion is allowed; a CSS failsafe reveals after 2.5s. */
+html.js:not(.reduced) [data-reveal]:not([data-revealed]) {
+  visibility: hidden;
+  animation: reveal-failsafe 0s linear 2.5s forwards;
+}
+@keyframes reveal-failsafe {
+  to {
+    visibility: visible;
+  }
+}
+
+/* /about chapter index: while it is open the chapters step back and the
+   particle film becomes the page (see components/about/ChapterIndex.tsx). */
+#main,
+[data-about-hud],
+[data-math-drift] {
+  transition: opacity 0.5s var(--ease-swift, cubic-bezier(0.65, 0, 0.35, 1));
+}
+html.index-open #main,
+html.index-open [data-math-drift] {
+  opacity: 0;
+}
+html.index-open [data-about-hud] {
+  opacity: 0;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  background: var(--color-paper);
+  color: var(--color-void);
+  padding: 0.6rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* ==========================================================================
+   REDUCED MOTION (safety net; the JS paths are the real fix)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .grain {
+    animation: none;
+  }
+}
